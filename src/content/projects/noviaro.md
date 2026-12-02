@@ -2,7 +2,7 @@
 title: NOVIARO
 makers:
   - name: Hisanori Maeda
-url: https://noviaro.fluffychair13.chatgpt.site/
+url: https://noviaro.fluffychair13.chatgpt.site/en/
 featured: false
 summary: A multilingual AI companion that helps people save insights from a conversation and choose a small action to take next.
 date: 2026-11-29
