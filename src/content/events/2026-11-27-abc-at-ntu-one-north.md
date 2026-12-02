@@ -15,7 +15,7 @@ hosts:
   - personId: jensen-loke
   - name: Elaine Yang
 tags: [meetup, agentic-coding, community, ntu]
-status: upcoming
+status: past
 ---
 An evening of tips and tricks for building with AI, agentic coding, hands-on building and good vibes with friends old and new, this time with the NTU College of Computing & Data Science (CCDS) Alumni Association. Think of it as a regular ABC meetup, with the CCDS AA AGM during the break.
 
