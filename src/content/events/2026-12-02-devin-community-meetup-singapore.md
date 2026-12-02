@@ -17,7 +17,7 @@ tags:
   - devin
   - coding-agents
   - community
-status: upcoming
+status: past
 ---
 
 Another Devin community meetup at SGInnovate, bringing together developers and builders interested in AI-assisted software development. Meet fellow builders, compare experiences working with coding agents, and connect with the local Devin community.
