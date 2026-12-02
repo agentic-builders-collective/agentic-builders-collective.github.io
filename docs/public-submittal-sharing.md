@@ -15,6 +15,6 @@ That means:
 
 The external links needed to describe or register for an item may still appear on the ABC page itself. This policy governs what the contributor shares in the community outside Sharing Sundays.
 
-## Approval message
+## Merge message
 
-When a maintainer approves a public-submittal pull request, GitHub automatically posts this policy in the pull request. The contributor should wait until the item is published, then use the supplied `agenticbuilders.sg` page link if sharing outside Sharing Sundays.
+When a maintainer merges a public-submittal pull request, GitHub automatically posts this policy in the pull request. The contributor should wait until the item is published, then use the supplied `agenticbuilders.sg` page link if sharing outside Sharing Sundays.
