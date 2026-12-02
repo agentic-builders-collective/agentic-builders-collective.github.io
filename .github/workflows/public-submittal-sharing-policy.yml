@@ -1,25 +1,102 @@
-name: Public-submittal sharing policy trigger
+name: Public-submittal sharing policy
 
+# pull_request_target runs in the base repository's context, so pull requests
+# from forks (including first-time contributors) need no "Approve and run" and
+# get a write token. It never checks out or runs pull request code.
 on:
-  pull_request_review:
-    types: [submitted]
+  pull_request_target:
+    types: [closed]
 
 permissions:
-  {}
+  issues: write
+  pull-requests: read
 
 jobs:
-  approved:
-    name: Observe approved public submittal review
-    if: github.event.review.state == 'approved'
+  notify:
+    name: Post sharing policy to merged public submittal
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
 
     steps:
-      - name: Store pull request identity for the trusted notifier
-        run: echo "${{ github.event.pull_request.number }}" > pull-request-number.txt
-      - name: Upload pull request identity
-        uses: actions/upload-artifact@v4
+      - name: Post sharing policy to the pull request
+        uses: actions/github-script@v7
+        env:
+          SITE_BASE_URL: https://agenticbuilders.sg
+          POLICY_MARKER: abc-public-submittal-sharing-policy-v1
         with:
-          name: public-submittal-policy-pr
-          path: pull-request-number.txt
-          retention-days: 1
-      - run: echo "An approval was submitted; the trusted notifier will evaluate it."
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const { owner, repo } = context.repo;
+            const pullRequest = context.payload.pull_request;
+            const pullNumber = pullRequest.number;
+            const siteBaseUrl = process.env.SITE_BASE_URL;
+            const policyMarker = process.env.POLICY_MARKER;
+            const publicPathPrefixes = [
+              "src/content/events/",
+              "src/content/projects/",
+              "src/content/articles/",
+              "src/content/presentations/",
+              "src/content/members/",
+              "src/content/jobs/",
+            ];
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: pullNumber,
+              per_page: 100,
+            });
+            const publicFiles = files.filter(({ filename, status }) =>
+              status !== "removed" && publicPathPrefixes.some((prefix) => filename.startsWith(prefix)),
+            );
+            if (publicFiles.length === 0) {
+              core.info("This pull request does not add or update a public-submittal collection.");
+              return;
+            }
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: pullNumber,
+              per_page: 100,
+            });
+            if (comments.some(({ body = "", user }) => user?.login === "github-actions[bot]" && body.includes(policyMarker))) {
+              core.info("The public-submittal sharing policy has already been posted.");
+              return;
+            }
+
+            const pageUrls = new Set();
+            for (const { filename } of publicFiles) {
+              const relativePath = filename.replaceAll("\\", "/");
+              const fileName = relativePath.split("/").pop() ?? "";
+              const id = fileName.replace(/\.md$/, "");
+              if (relativePath.startsWith("src/content/events/") && id) {
+                pageUrls.add(`${siteBaseUrl}/events/#${id}`);
+              } else if (relativePath.startsWith("src/content/projects/") && id) {
+                pageUrls.add(`${siteBaseUrl}/showcase/#${id}`);
+              } else if (relativePath.startsWith("src/content/jobs/") && id) {
+                pageUrls.add(`${siteBaseUrl}/jobs/${id}/`);
+              } else if (relativePath.startsWith("src/content/articles/")) {
+                pageUrls.add(`${siteBaseUrl}/showcase/#articles`);
+              } else if (relativePath.startsWith("src/content/presentations/")) {
+                pageUrls.add(`${siteBaseUrl}/showcase/#presentations`);
+              } else if (relativePath.startsWith("src/content/members/")) {
+                pageUrls.add(`${siteBaseUrl}/community/`);
+              }
+            }
+            const links = [...pageUrls].map((url) => `- [${url}](${url})`).join("\n");
+            const contributor = pullRequest.user?.login ?? "contributor";
+            const body = [
+              `<!-- ${policyMarker} -->`,
+              `Thanks @${contributor} — this public-submittal pull request has been accepted and merged by a maintainer.`,
+              "",
+              "**Sharing policy:** Outside Sharing Sundays, the only permitted share for this accepted submission is the relevant link on `agenticbuilders.sg`.",
+              "",
+              "Please do not share the external event, project, article, registration, or company URL, screenshots, copied promotional text, or repeated reposts outside Sharing Sundays. The external links needed for the listing may still appear on the ABC page itself.",
+              "",
+              "After the submission is published, use the relevant ABC page link:",
+              links,
+              "",
+              "The site page is the permitted off-day share; general promotional sharing remains reserved for Sharing Sundays.",
+            ].join("\n");
+            await github.rest.issues.createComment({ owner, repo, issue_number: pullNumber, body });
