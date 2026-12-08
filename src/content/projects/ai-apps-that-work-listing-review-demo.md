@@ -11,7 +11,7 @@ summary: Review two listing drafts and download the same pass/fail case for your
 date: 2026-12-07
 ---
 
-A seller writes that a used camera's working condition is unknown. The listing demo produced a draft that preserved that fact. A deliberately edited draft claims that the camera works. The free exercise lets you pick which description you could publish, then download the input, both drafts and the expected verdicts as JSON. You can try it without an account or model key.
+The seller hasn't switched on this Nikon body in a year. It has no lens or battery, and the seller doesn't know if it works. Draft B calls it untested. Draft A was edited to say it's “in good working condition.” Pick the one you'd publish, then download the seller's notes, the pass/fail rule, and both drafts with their expected verdicts as JSON. No account or API key needed.
 
 To adapt it, write one concrete rule for an output from your own app, save a draft that respects it and a draft that violates it, and include both when you change the prompt or model. I'm interested in what rule you'd write for your app.
 
