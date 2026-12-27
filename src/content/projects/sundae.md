@@ -16,4 +16,4 @@ Sundae keeps one project folder the same on everyone's laptop. It's a normal fol
 - **Offline works too:** keep working without internet, and Sundae catches up later.
 - **Some files stay put:** `.env` files and downloaded packages, such as `node_modules`, never leave your laptop.
 
-Sundae is publicly launched, with access by invitation. You can [ask for an invite](https://sundae.pangiumlabs.com/sign-up) on the website. The app runs on Mac and Windows. Sundae is proprietary, closed-source software made by Pangium Labs Pte. Ltd. in Singapore.
+Sundae is invite-only for now. You can [ask for an invite](https://sundae.pangiumlabs.com/sign-up) on the website. The app runs on Mac and Windows. Sundae is proprietary, closed-source software made by Pangium Labs Pte. Ltd. in Singapore.
