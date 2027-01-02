@@ -20,7 +20,7 @@ For builders creating an application with coding agents, Neo.mjs offers a differ
 
 Try this in a desktop browser, no signup required:
 
-1. Open the [live API reference](https://neomjs.com/api), find DateSelector, and change a config such as `dayNameFormat` to `narrow`. Inspect the running component rather than reading a screenshot of it.
+1. Open the [DateSelector live API reference](https://neomjs.com/docs/Neo.component.DateSelector), find the `dayNameFormat` control, and change it from `short` to `narrow`. The weekday headers become single letters.
 2. Pop the live example into its own window and continue interacting with the same component. Allow popups if your browser asks.
 3. For an application-sized example, open the [Workstation](https://neomjs.com/apps/workstation/index.html). Its [original demonstration](https://www.youtube.com/watch?v=KESyjFmOz0k) shows a tab turning into a native popup during the same continuous drag, then returning to its dock. The workspace shares state and undo/redo across windows.
 
