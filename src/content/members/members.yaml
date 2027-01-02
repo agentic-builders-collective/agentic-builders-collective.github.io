@@ -467,3 +467,15 @@
   github: https://github.com/GustavoBataller
   addedAt: "2027-01-01T19:12:34Z"
   featured: false
+
+- id: andy-nguyen
+  name: Andy Nguyen
+  aliases:
+    - Krisna
+  tagline: Building AI and automation systems that take repetitive work off small teams.
+  company: Digital Visions
+  website: https://andynguyen.work
+  linkedin: https://www.linkedin.com/in/andynguyen88/
+  github: https://github.com/digivisions
+  addedAt: "2027-01-02T06:57:37Z"
+  featured: false
